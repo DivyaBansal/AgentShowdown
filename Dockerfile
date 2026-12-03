@@ -13,7 +13,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---------- Stage 2: build the Python wheel ----------
-FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b AS python-build
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS python-build
 # Pinned uv binary from its official image instead of an unpinned `pip install uv`.
 COPY --from=ghcr.io/astral-sh/uv:0.5.31@sha256:7bff3c3776ec467fc1437960f2c469d8beb30f536a6465a3350c647ccd260ec2 /uv /bin/uv
 # Use the base image's Python; never download a managed interpreter (it
@@ -25,7 +25,7 @@ COPY backend/ backend/
 RUN uv sync --frozen --no-dev
 
 # ---------- Stage 3: runtime ----------
-FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b AS runtime
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS runtime
 
 # Run as a non-root user — don't ship a container that runs as root.
 # Fixed numeric IDs so orchestrators can enforce runAsNonRoot / runAsUser.
